@@ -1,0 +1,6 @@
+## Instructions
+1. [Acknowledgments](https://github.com/aidanjohnson/dt7816/wiki)
+2. [Installing](https://github.com/aidanjohnson/dt7816/wiki/Installing)
+3. [Connecting](https://github.com/aidanjohnson/dt7816/wiki/Connecting)
+4. [Operating](https://github.com/aidanjohnson/dt7816/wiki/Operating)
+5. [Troubleshooting](https://github.com/aidanjohnson/dt7816/wiki/Troubleshooting)
