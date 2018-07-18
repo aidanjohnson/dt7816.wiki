@@ -12,7 +12,7 @@ The second and alternative method is to locally network the client and host. Thi
 
    Log into the system with `root` as both the username and password. After running the command `ip ad`, we see that the Ethernet port is referred to as `eth0`.  Run the command `ip ad add 10.0.0.20/24 dev eth0 valid_lft forever preferred_lft forever`.
 
-4. Making sure the server and client are connected via Ethernet, test that the connection is functioning by pinging each other. Do this on the server's terminal with `ping 10.0.0.2` and on the client's terminal with `ping 10.0.0.1`. These ping tests will both be successful (no losses) if all is correct.
+4. Making sure the server and client are connected via Ethernet, test that the connection is functioning by pinging each other. Do this on the server's terminal with `ping 10.0.0.20` and on the client's terminal with `ping 10.0.0.10`. These ping tests will both be successful (no losses) if all is correct.
 
 5. Now we need to set up the NFS server. First, make sure NFS is installed on the Linux host computer by running `sudo apt-get install nfs-kernel-server`. Then create a directory to house the server contents that will be accessed when mounted. Do this with `sudo mkdir -p /export/DT7816-NFS`. 
 
