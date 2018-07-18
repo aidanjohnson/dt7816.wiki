@@ -37,8 +37,8 @@ The second and alternative method is to locally network the client and host. Thi
 
 10. Then, to ensure all is set up correctly, run `sudo nano /etc/network/interfaces` and add the lines:
     ```
-    auto eth0:1
-    iface eth0:1 inet static
+    auto enp4s0f1:1
+    iface enp4s0f1:1 inet static
     address 10.0.0.20
     gateway 0.0.0.0
     netmask 255.255.255.0
