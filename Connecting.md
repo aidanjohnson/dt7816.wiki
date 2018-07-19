@@ -76,15 +76,15 @@ The second and alternative method is to locally network the client and host. Thi
     After this process shares the internet connection of the host computer to the client board, set up the NTP server and client by following the instructions on [this page](http://www.ubuntugeek.com/network-time-protocol-ntp-server-and-clients-setup-in-ubuntu.html). When editing `/etc/ntp.conf` add the following lines for the host:
     * `server time.nist.gov`
     * `restrict time.nist.gov mask 255.255.255.255 nomodify notrap noquery`
-    * `restrict 192.168.1.0 mask 255.255.255.0 nomodify notrap`
+    * `restrict 10.0.0.0 mask 255.255.255.0 nomodify notrap`
     * `restrict 127.0.0.1`
 
     and then after saving run `/etc/init.d/ntp restart`. And for the client, add the lines:
-    * `server 10.0.0.1`
+    * `server 10.0.0.10`
     * `restrict default notrust nomodify nopeer`
-    * `restrict 192.168.1.1`
+    * `restrict 10.0.0.10`
     * `restrict 127.0.0.1`
    
-    and then after saving run `ntpdate 10.0.0.1` and `/etc/init.d/ntp restart` on the client.
+    and then after saving run `ntpdate 10.0.0.10` and `/etc/init.d/ntp restart` on the client.
    
-    If the board is restarted for any reason before deployment the `date` command likely will not return a properly synchronised time. To update the client's time to the host's time run these commands in the following order on the client: `service ntp stop`, `ntpdate 10.0.0.1`, `service ntp start`. This should update the local time on the client/board. You can check that it is the case by running the command `date` on the client.
+    If the board is restarted for any reason before deployment the `date` command likely will not return a properly synchronised time. To update the client's time to the host's time run these commands in the following order on the client: `service ntp stop`, `ntpdate 10.0.0.10`, `service ntp start`. This should update the local time on the client/board. You can check that it is the case by running the command `date` on the client.
