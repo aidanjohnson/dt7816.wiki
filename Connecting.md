@@ -52,7 +52,7 @@ The second and alternative method is to locally network the client and host. Thi
     # nfs mount development PC mapped directory 
     10.0.0.10:/export/DT7816-NFS /usr/local/dt7816-nfs nfs rw,hard,intr 0 0
     ```
-    To check all the directories on the server are accesible by the client, run `ls -l /usr/local/dt7816-nfs`
+    To check all the directories on the server are accesible by the client, run `ls -l /usr/local/dt7816-nfs`. If you experience troubles consult [this tutorial](https://www.digitalocean.com/community/tutorials/how-to-set-up-an-nfs-mount-on-ubuntu-14-04).
 
 13. To synchronise the board's clock to official US Government ([NIST](https://tf.nist.gov/tf-cgi/servers.cgi)) time, follow the steps at this [wiki page](https://wiki.archlinux.org/index.php/Internet_sharing), substituting `enp4s0f1` for `net0` and `wlp3s0` for `internet0` in addition to substituting the arbitrary IP addresses of `192.168.123.0` with `10.0.0.0`, `192.168.123.100` with `10.0.0.1` and `192.168.123.201` with `10.0.0.2`. For convenience, these steps for host are reproduced below.
 
