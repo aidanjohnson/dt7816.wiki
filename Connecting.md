@@ -35,17 +35,25 @@ The second and alternative method is to locally network the client and host. Thi
    ```
    so the NFS server starts automatically on boot-up. Check that the NFS has the folder we want with `showmount -e`.
 
-10. Then, to ensure all is set up correctly, run `sudo nano /etc/network/interfaces` and add the lines:
+10. Then, to ensure all is set up correctly, run `sudo nano /etc/network/interfaces` on the host and add the lines:
     ```
     auto enp4s0f1:1
     iface enp4s0f1:1 inet static
+    address 10.0.0.10
+    gateway 0.0.0.0
+    netmask 255.255.255.0
+     ```
+    and write that to disk. Now we will set up the NFS client. In the serial console terminal, once booted up and logged in on the DT7816 using a baud rate of 115200 and at the USB-Serial port `/dev/ttyUSB0`, install `apt-get install nfs-common` and make a directory with `mkdir /usr/local/dt7816-nfs`. Add the lines 
+    ```
+    auto eth0:1
+    iface eth0:1 inet static
     address 10.0.0.20
     gateway 0.0.0.0
     netmask 255.255.255.0
      ```
-    and write that to disk.
+    to `/etc/network/interfaces` on the client.
 
-11. Now we will set up the NFS client. In the serial console terminal, once booted up and logged in on the DT7816 using a baud rate of 115200 and at the USB-Serial port `/dev/ttyUSB0`, install `apt-get install nfs-common` and make a directory with `mkdir /usr/local/dt7816-nfs`. Then mount the NFS server with `mount -t nfs 10.0.0.10:/export/DT7816-NFS /usr/local/dt7816-nfs`.
+11. Mount the NFS server with `mount -t nfs 10.0.0.10:/export/DT7816-NFS /usr/local/dt7816-nfs`.
 
 12. Edit the file `sudo nano /etc/fstab` to have the lines
     ```
