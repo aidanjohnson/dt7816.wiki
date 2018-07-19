@@ -4,3 +4,5 @@
 3. [Connecting](https://github.com/aidanjohnson/dt7816/wiki/Connecting)
 4. [Operating](https://github.com/aidanjohnson/dt7816/wiki/Operating)
 5. [Troubleshooting](https://github.com/aidanjohnson/dt7816/wiki/Troubleshooting)
+## Miscellanea 
+* [Circular Buffer](https://github.com/aidanjohnson/dt7816/wiki/Circular-Buffer)
