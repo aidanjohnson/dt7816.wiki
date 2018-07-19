@@ -63,8 +63,8 @@ The second and alternative method is to locally network the client and host. Thi
       * `sysctl net.ipv4.ip_forward=1`
     * Edit the file with `nano /etc/sysctl.d/30-ipforward.conf`, then adding the lines
       * `net.ipv4.ip_forward=1`
-      * `net.ipv6.conf.default.forwarding=1`
-      * `net.ipv6.conf.all.forwarding=1`
+      * `net.ipv4.conf.default.forwarding=1`
+      * `net.ipv4.conf.all.forwarding=1`
     * Install the nftables package with `sudo apt-get install nftables`
     * Run the commands
       * `nft add table ip nat`
