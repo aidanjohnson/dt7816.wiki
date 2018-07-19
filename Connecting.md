@@ -79,12 +79,12 @@ The second and alternative method is to locally network the client and host. Thi
     * `restrict 10.0.0.0 mask 255.255.255.0 nomodify notrap`
     * `restrict 127.0.0.1`
 
-    and then after saving run `/etc/init.d/ntp restart`. And for the client, add the lines:
+    and then after saving run `/etc/init.d/ntp restart`. And for the client's `/etc/ntp.conf`, add the lines:
     * `server 10.0.0.10`
     * `restrict default notrust nomodify nopeer`
     * `restrict 10.0.0.10`
     * `restrict 127.0.0.1`
    
-    and then after saving run `ntpdate 10.0.0.10` and `/etc/init.d/ntp restart` on the client.
+    and then after saving run `/etc/init.d/ntp restart` on the client.
    
-    If the board is restarted for any reason before deployment the `date` command likely will not return a properly synchronised time. To update the client's time to the host's time run these commands in the following order on the client: `service ntp stop`, `ntpdate 10.0.0.10`, `service ntp start`. This should update the local time on the client/board. You can check that it is the case by running the command `date` on the client.
+    To update the client's time to the host's time run these commands in the following order on the client: `service ntp stop`, `ntpdate 10.0.0.10`, `service ntp start`. This should update the local time on the client/board. You can check that it is the case by running the command `date` on the client. If the board is restarted for any reason before deployment the `date` command likely will not return a properly synchronised time.
