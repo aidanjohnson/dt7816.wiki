@@ -103,28 +103,28 @@ The second and alternative method is to locally network the client and host. Thi
 
 13. Now we need to set up the NFS server so we can easily transfer our programs to the board. First, make sure NFS is installed on the Linux host computer by running `sudo apt-get install nfs-kernel-server`. Then create a directory to house the server contents that will be accessed when mounted. Do this with `sudo mkdir -p /export/DT7816-NFS`. 
 
-   Next, give permissions to this directory with `sudo chmod 777 /export/DT7816-NFS`. Lastly, mount the directory with `mount --bind /opt/ti-sdk-am335x-evm-07.00.00.00/ /export/DT7816-NFS`
+    Next, give permissions to this directory with `sudo chmod 777 /export/DT7816-NFS`. Lastly, mount the directory with `mount --bind /opt/ti-sdk-am335x-evm-07.00.00.00/ /export/DT7816-NFS`
 
-6. Edit the file `sudo nano /etc/default/nfs-kernel-server` to have the line `NEED_SVCGSSD="no"`. Then edit the file `sudo nano /etc/idmapd.conf` to have the lines:
-   ```
-   Nobody-User = nobody
-   Nobody-Group = nogroup
-   ```
+14. Edit the file `sudo nano /etc/default/nfs-kernel-server` to have the line `NEED_SVCGSSD="no"`. Then edit the file `sudo nano /etc/idmapd.conf` to have the lines:
+    ```
+    Nobody-User = nobody
+    Nobody-Group = nogroup
+    ```
   
-7. Restart the NFS server with `/etc/init.d/nfs-kernel-server restart`. 
+15. Restart the NFS server with `/etc/init.d/nfs-kernel-server restart`. 
 
-8. Edit the file `sudo nano /etc/hosts` to have the line `rcpbind mountd nfsd statd lockd rquotad : 10.0.0.0/255.0.0.0 127.0.0.1`. Repeat step 7.
+16. Edit the file `sudo nano /etc/hosts` to have the line `rcpbind mountd nfsd statd lockd rquotad : 10.0.0.0/255.0.0.0 127.0.0.1`. Repeat step 7.
 
-9. Edit the file `sudo nano /etc/fstab` to have the lines 
-   ```
-   # DT78xx examples mapped for NFS
-   /opt/ti-sdk-am335x-evm-07.00.00.00/ /export/DT7816-NFS none bind 0 0
-   ```
-   so the NFS server starts automatically on boot-up. Check that the NFS has the folder we want with `showmount -e`.
+17. Edit the file `sudo nano /etc/fstab` to have the lines 
+    ```
+    # DT78xx examples mapped for NFS
+    /opt/ti-sdk-am335x-evm-07.00.00.00/ /export/DT7816-NFS none bind 0 0
+    ```
+    so the NFS server starts automatically on boot-up. Check that the NFS has the folder we want with `showmount -e`.
 
-10. Now we will set up the NFS client. Through the serial console terminal install `apt-get install nfs-common` and make a directory with `mkdir /usr/local/dt7816-nfs`.  Mount the NFS server with `mount -t nfs 10.0.0.1:/export/DT7816-NFS /usr/local/dt7816-nfs`.
+18. Now we will set up the NFS client. Through the serial console terminal install `apt-get install nfs-common` and make a directory with `mkdir /usr/local/dt7816-nfs`.  Mount the NFS server with `mount -t nfs 10.0.0.1:/export/DT7816-NFS /usr/local/dt7816-nfs`.
 
-12. Edit the file `sudo nano /etc/fstab` to have the lines
+19. Edit the file `sudo nano /etc/fstab` to have the lines
     ```
     # nfs mount development PC mapped directory 
     10.0.0.1:/export/DT7816-NFS /usr/local/dt7816-nfs nfs rw,hard,intr 0 0
@@ -133,7 +133,7 @@ The second and alternative method is to locally network the client and host. Thi
 
 ### NTP
 
-13. To synchronise the board's clock to official US Government ([NIST](https://tf.nist.gov/tf-cgi/servers.cgi)) time, follow the steps at this [wiki page](https://wiki.archlinux.org/index.php/Internet_sharing), substituting `enp4s0f1` for `net0` and `wlp3s0` for `internet0` in addition to substituting the arbitrary IP addresses of `192.168.123.0` with `10.0.0.0`, `192.168.123.100` with `10.0.0.1` and `192.168.123.201` with `10.0.0.2`. For convenience, these steps for host are reproduced below.
+20. To synchronise the board's clock to official US Government ([NIST](https://tf.nist.gov/tf-cgi/servers.cgi)) time, follow the steps at this [wiki page](https://wiki.archlinux.org/index.php/Internet_sharing), substituting `enp4s0f1` for `net0` and `wlp3s0` for `internet0` in addition to substituting the arbitrary IP addresses of `192.168.123.0` with `10.0.0.0`, `192.168.123.100` with `10.0.0.1` and `192.168.123.201` with `10.0.0.2`. For convenience, these steps for host are reproduced below.
 
     * Run the commands
       * `ip link set up dev wlp3s0`
