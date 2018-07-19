@@ -54,8 +54,17 @@ The second and alternative method is to locally network the client and host. Thi
     ```
     To check all the directories on the server are accesible by the client, run `ls -l /usr/local/dt7816-nfs`
 
-13. To synchronise the board's clock to official US Government ([NIST](https://tf.nist.gov/tf-cgi/servers.cgi)) time, follow the steps at this [wiki page](https://wiki.archlinux.org/index.php/Internet_sharing), substituting `enp4s0f1` for `net0` and `wlp3s0` for `internet0` in addition to substituting the arbitrary IP addresses of `192.168.123.0` with `10.0.0.0`, `192.168.123.100` with `10.0.0.1` and `192.168.123.201` with `10.0.0.2`. For convenience, these steps are reproduced below.
+13. To synchronise the board's clock to official US Government ([NIST](https://tf.nist.gov/tf-cgi/servers.cgi)) time, follow the steps at this [wiki page](https://wiki.archlinux.org/index.php/Internet_sharing), substituting `enp4s0f1` for `net0` and `wlp3s0` for `internet0` in addition to substituting the arbitrary IP addresses of `192.168.123.0` with `10.0.0.0`, `192.168.123.100` with `10.0.0.1` and `192.168.123.201` with `10.0.0.2`. For convenience, these steps for host are reproduced below.
 
+    * Run the commands
+      * `ip link set up dev wlp3s0`
+      * `ip addr add 10.0.0.10/24 dev wlp3s0`
+      * `sysctl -a | grep forward`
+      * `sysctl net.ipv4.ip_forward=1`
+    * Edit the file with `nano /etc/sysctl.d/30-ipforward.conf`, then adding the lines
+      * `net.ipv4.ip_forward=1`
+      * `net.ipv6.conf.default.forwarding=1`
+      * `net.ipv6.conf.all.forwarding=1`
     * Install the nftables package with `sudo apt-get install nftables`
     * Run the commands
       * `nft add table ip nat`
