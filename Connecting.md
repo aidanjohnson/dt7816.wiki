@@ -130,32 +130,13 @@ The second and alternative method is to locally network the client and host. Thi
 
 ### Network Time Protocol (NTP)
 
-20. To synchronise the board's clock to official US Government ([NIST](https://tf.nist.gov/tf-cgi/servers.cgi)) time, follow the steps at this [wiki page](https://wiki.archlinux.org/index.php/Internet_sharing), substituting `enp4s0f1` for `net0` and `wlp3s0` for `internet0` in addition to substituting the arbitrary IP addresses of `192.168.123.0` with `10.0.0.0`, `192.168.123.100` with `10.0.0.1` and `192.168.123.201` with `10.0.0.2`. For convenience, these steps for host are reproduced below.
-
-    * Run the commands
-      * `ip link set up dev wlp3s0`
-      * `ip addr add 10.0.0.10/24 dev wlp3s0`
-      * `sysctl -a | grep forward`
-      * `sysctl net.ipv4.ip_forward=1`
-    * Edit the file with `nano /etc/sysctl.d/30-ipforward.conf`, then adding the lines
-      * `net.ipv4.ip_forward=1`
-      * `net.ipv4.conf.default.forwarding=1`
-      * `net.ipv4.conf.all.forwarding=1`
-    * Install the nftables package with `sudo apt-get install nftables`
-    * Run the commands
-      * `nft add table ip nat`
-      * `nft add chain ip nat prerouting { type nat hook prerouting priority 0 \; }`
-      * `nft add chain ip nat postrouting { type nat hook postrouting priority 100 \; }`
-    * After that, you have to masquerade the `enp4s0f1` adresses for `wlp3s0`:
-      * `nft add rule nat postrouting oifname wlp3s0 masquerade`
-
-    After this process shares the internet connection of the host computer to the client board, set up the NTP server and client by following the instructions on [this page](http://www.ubuntugeek.com/network-time-protocol-ntp-server-and-clients-setup-in-ubuntu.html). When editing `/etc/ntp.conf` add the following lines for the host:
+20. To synchronise the board's clock to official US Government ([NIST](https://tf.nist.gov/tf-cgi/servers.cgi)) time, set up the NTP server and client by refering the instructions on [this page](http://www.ubuntugeek.com/network-time-protocol-ntp-server-and-clients-setup-in-ubuntu.html). When editing `/etc/ntp.conf` add the following lines for the host:
     * `server time.nist.gov`
     * `restrict time.nist.gov mask 255.255.255.255 nomodify notrap noquery`
     * `restrict 10.0.0.0 mask 255.255.255.0 nomodify notrap`
     * `restrict 127.0.0.1`
 
-    and then after saving run `/etc/init.d/ntp restart`. And for the client's `/etc/ntp.conf`, add the lines:
+    and then after saving run `/etc/init.d/ntp restart`. And for the client's `/etc/ntp.conf`, after installing `ntpdate`, add the lines:
     * `server 10.0.0.10`
     * `restrict default notrust nomodify nopeer`
     * `restrict 10.0.0.10`
