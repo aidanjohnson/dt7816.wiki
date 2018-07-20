@@ -97,39 +97,36 @@ The second and alternative method is to locally network the client and host. Thi
     ```
     We will also edit `/etc/resolv.conf` so it has the same lines we made note of in step 4.
 
-12. Lastly we run `/etc/init.d/networking restart` and check that the board now has an internet connection by successfully running `sudo apt-get update`.
+12. Lastly we run `/etc/init.d/networking restart` and check that the board now has an internet connection by successfully running `sudo apt-get update`. 
+
+   Troubleshooting: restart the network interface with `/etc/init.d/networking restart` on both the host and client.
 
 ### Network File System (NFS)
 
-13. Now we need to set up the NFS server so we can easily transfer our programs to the board. First, make sure NFS is installed on the Linux host computer by running `sudo apt-get install nfs-kernel-server`. Then create a directory to house the server contents that will be accessed when mounted. Do this with `sudo mkdir -p /export/DT7816-NFS`. 
+13. Now we need to set up the NFS server so we can easily transfer our programs to the board. The host PC will have an IP address of `10.0.0.1` while IP address of client PC will be `10.0.0.2`, assuming the previous steps were successful. 
 
-    Next, give permissions to this directory with `sudo chmod 777 /export/DT7816-NFS`. Lastly, mount the directory with `mount --bind /opt/ti-sdk-am335x-evm-07.00.00.00/ /export/DT7816-NFS`
+    First, make sure NFS is installed on the Linux host computer by running `sudo apt-get install nfs-kernel-server`.  Second, we need to install the client server package on the client PC. Run `sudo apt-get install nfs-common` to do so.
 
-14. Edit the file `/etc/default/nfs-kernel-server` to have the line `NEED_SVCGSSD="no"`. Then edit the file `/etc/idmapd.conf` to have the lines:
+14. On the host PC, next we need to create the shared directory that will be accessed when mounted. Do this with `sudo mkdir /export/DT7816-NFS`. Notice that the directory is owned by the root user on the host PC. We see this when we run `ls -la /export/DT7816-NFS`. 
+
+    To keep NFS from restricting credential permissions for security, run the command `sudo chown nobody:nogroup /export/DT7816-NFS`.
+
+15.  Add the line `/export/DT7816-NFS 10.0.0.2(rw,sync,no_root_squash,no_subtree_check)` to `/etc/exports`. Restart the NFS server with `systemctl restart nfs-kernel-server`. 
+
+16. Due to the preexisting firewall rules on the host, we need to permit port access for the client. The command `sudo ufw allow from 10.0.0.2 to any port nfs` gives permission. Check that this was successful with `sudo ufw status`. The client can now traffic through the host port `2049`. 
+
+17. On the client PC, we need to create a directory for the NFS mount point. Create a folder called `dt7816-nfs` (`mkdir -p /usr/local/dt7816-nfs`). Now when we run `df -h` we should see the NFS directory listed. To check all the directories on the server are accessible by the client, run `ls -l /usr/local/dt7816-nfs`. 
+
+18. So the NFS is automatically mounted at boot up, edit the file `sudo nano /etc/fstab` on the client to have the line 
     ```
-    Nobody-User = nobody
-    Nobody-Group = nogroup
-    ```
-  
-15. Restart the NFS server with `/etc/init.d/nfs-kernel-server restart`. 
-
-16. Edit the file `/etc/hosts` to have the line `rcpbind mountd nfsd statd lockd rquotad : 10.0.0.0/255.0.0.0 127.0.0.1`. Repeat step 7.
-
-17. Edit the file `sudo nano /etc/fstab` to have the lines 
-    ```
-    # DT78xx examples mapped for NFS
     /opt/ti-sdk-am335x-evm-07.00.00.00/ /export/DT7816-NFS none bind 0 0
     ```
-    so the NFS server starts automatically on boot-up. Check that the NFS has the folder we want with `showmount -e`.
 
-18. Now we will set up the NFS client. Through the serial console terminal install `apt-get install nfs-common` and make a directory with `mkdir /usr/local/dt7816-nfs`.  Mount the NFS server with `mount -t nfs 10.0.0.1:/export/DT7816-NFS /usr/local/dt7816-nfs`.
-
-19. Edit the file `/etc/fstab` to have the lines
+19. Edit the file `/etc/fstab` on the host to have the lines
     ```
-    # nfs mount development PC mapped directory 
     10.0.0.1:/export/DT7816-NFS /usr/local/dt7816-nfs nfs rw,hard,intr 0 0
     ```
-    To check all the directories on the server are accessible by the client, run `ls -l /usr/local/dt7816-nfs`. If you experience troubles consult [this tutorial](https://www.digitalocean.com/community/tutorials/how-to-set-up-an-nfs-mount-on-ubuntu-18-04).
+    If you experience troubles consult [this tutorial](https://www.digitalocean.com/community/tutorials/how-to-set-up-an-nfs-mount-on-ubuntu-18-04).
 
 ### Network Time Protocol (NTP)
 
