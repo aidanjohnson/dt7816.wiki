@@ -46,7 +46,7 @@ The second and alternative method is to locally network the client and host. Thi
    ```
    We will be reusing these later. Exit.
 
-7. Next, edit `nano` such that `# net.ipv4.ip_forward=1` is uncommented as `net.ipv4.ip_forward=1`. Write out and exit. Then run `sudo sysctl -w net.ipv4.ip_forward=1`.
+7. Next, edit `/etc/sysctl.d/30-ipforward.conf` such that `# net.ipv4.ip_forward=1` is uncommented as `net.ipv4.ip_forward=1`. Write out and exit. Then run `sudo sysctl -w net.ipv4.ip_forward=1`.
 
 8. Edit `/etc/rc.local` so that it looks like this:
    ```
