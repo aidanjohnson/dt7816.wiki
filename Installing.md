@@ -1,9 +1,10 @@
 ## Installation Instructions
 
-1. Download the three following files. Save each in your OS `~/Downloads` directory.
+1. Download the four following files. Save each in your OS `~/Downloads` directory.
    * http://software-dl.ti.com/sitara_linux/esd/AM335xSDK/07_00_00_00/exports/ti-sdk-am335x-evm-07.00.00.00-Linux-x86-Install.bin
    * ftp://ftp.mccdaq.com/downloads/DTSoftware/DT78XX_ARM/DT78XX-setup-3.2.bz2.run
    * https://cfhcable.dl.sourceforge.net/project/aifftools/libaiff/LibAiff%205.0/libaiff-5.0-release.tar.gz
+   * ftp://ftp.fftw.org/pub/fftw/fftw-3.3.8.tar.gz
 
 2. Download the compressed directories in `INSTALL`. Uncompress each [`INSTALL.tar.gz`](https://github.com/aidanjohnson/dt7816/tree/master/INSTALL/INSTALL.tar.gz), which is formed with the script `INSTALL_tar.sh`, using the command:
    ```
@@ -13,7 +14,7 @@
    Save these (a shell script, a Python executable program, the `recorder` program files, and a directory containing the NetBeans IDE project templates) in `~/Downloads`.
    * `build_dev.sh`
    * `build_examples.py`
-   * `main.c`, `Makefile`, `README.md`
+   * `main.c`, `recorder_helpers.c`, `Makefile`, etc.
    * `nbproject`
 
 3. Run in terminal the command:
