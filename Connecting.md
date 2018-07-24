@@ -97,7 +97,7 @@ The second and alternative method is to locally network the client and host. Thi
     ```
     We will also edit `/etc/resolv.conf` so it has the same lines we made note of in step 4.
 
-12. Lastly we run `/etc/init.d/networking restart` and check that the board now has an internet connection by successfully running `sudo apt-get update`. 
+12. Lastly we run `/etc/init.d/networking restart` (`/etc/init.d/network-manager restart`) or and check that the board now has an internet connection by successfully running `sudo apt-get update`. 
 
    Troubleshooting: restart the network interface with `/etc/init.d/networking restart` on both the host and client.
 
