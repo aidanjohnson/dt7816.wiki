@@ -28,10 +28,10 @@ The second and alternative method is to locally network the client and host. Thi
    iface lo inet loopback
 
    auto wlp3s0
-   iface eth0 inet dhcp
+   iface wlp3s0 inet dhcp
 
    auto enp4s0f1
-   iface eth1 inet static
+   iface enp4s0f1 inet static
    address aa.bb.cc.dd
    netmask 255.0.0.0
    network aa.bb.cc.0
