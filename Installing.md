@@ -6,7 +6,7 @@
    * https://cfhcable.dl.sourceforge.net/project/aifftools/libaiff/LibAiff%205.0/libaiff-5.0-release.tar.gz
    * ftp://ftp.fftw.org/pub/fftw/fftw-3.3.8.tar.gz
 
-2. Download the compressed directories in `INSTALL`. Uncompress each [`INSTALL.tar.gz`](https://github.com/aidanjohnson/dt7816/tree/master/INSTALL/INSTALL.tar.gz), which is formed with the script `INSTALL_tar.sh`, using the command:
+2. Download the compressed directories in `INSTALL`. Uncompress [`INSTALL.tar.gz`](https://github.com/aidanjohnson/dt7816/tree/master/INSTALL/INSTALL.tar.gz), which is formed with the script `INSTALL_tar.sh`, using the command:
    ```
    tar -xzvf INSTALL.tar.gz
    ```
