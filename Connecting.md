@@ -28,10 +28,10 @@ The second and alternative method is to locally network the client and host. Thi
    iface lo inet loopback
 
    auto wlp3s0
-   iface wlp3s0 inet dhcp
+   iface eth0 inet dhcp
 
    auto enp4s0f1
-   iface enp4s0f1 inet static
+   iface eth1 inet static
    address aa.bb.cc.dd
    netmask 255.0.0.0
    network aa.bb.cc.0
@@ -79,7 +79,7 @@ The second and alternative method is to locally network the client and host. Thi
      range aa.bb.cc.AA aa.bb.cc.ZZ;
    }
    ```
-   is added, where `AA` := 0 and `ZZ` := 255.
+   is added, where `AA` := 2 and `ZZ` := 255.
 10. Run `nano /etc/default/isc-dhcp-server` and add `INTERFACESv4="enp4s0f1"` and, then run `/etc/init.d/isc-dhcp-server start`.
 
 11. We now move on to the client PC. Run `nano /etc/network/interfaces` to edit it to look like:
@@ -89,7 +89,7 @@ The second and alternative method is to locally network the client and host. Thi
 
     auto eth0
     iface eth0 inet static
-    address aa.bb.cc.2
+    address aa.bb.cc.AA
     netmask 255.0.0.0
     network aa.bb.cc.0
     broadcast aa.bb.cc.255
@@ -133,15 +133,15 @@ The second and alternative method is to locally network the client and host. Thi
 20. To synchronise the board's clock to official US Government ([NIST](https://tf.nist.gov/tf-cgi/servers.cgi)) time, set up the NTP server and client by refering the instructions on [this page](http://www.ubuntugeek.com/network-time-protocol-ntp-server-and-clients-setup-in-ubuntu.html). When editing `/etc/ntp.conf` add the following lines for the host:
     * `server time.nist.gov`
     * `restrict time.nist.gov mask 255.255.255.255 nomodify notrap noquery`
-    * `restrict 10.0.0.0 mask 255.255.255.0 nomodify notrap`
+    * `restrict 10.0.0.0 mask 255.0.0.0 nomodify notrap`
     * `restrict 127.0.0.1`
 
     and then after saving run `/etc/init.d/ntp restart`. And for the client's `/etc/ntp.conf`, after installing `ntpdate`, add the lines:
-    * `server 10.0.0.10`
+    * `server 10.0.0.1`
     * `restrict default notrust nomodify nopeer`
-    * `restrict 10.0.0.10`
+    * `restrict 10.0.0.1`
     * `restrict 127.0.0.1`
    
     and then after saving run `/etc/init.d/ntp restart` on the client.
    
-    To update the client's time to the host's time run these commands in the following order on the client: `service ntp stop`, `ntpdate 10.0.0.10`, `service ntp start`. This should update the local time on the client/board. You can check that it is the case by running the command `date` on the client. If the board is restarted for any reason before deployment the `date` command likely will not return a properly synchronised time. To ensure the clocks are synchronised to the host field-laptop, set the current system time to the hardware clock. In order for the time to be recoverable after reboots, run `hwclock --systohc` command on the board. 
+    To update the client's time to the host's time run these commands in the following order on the client: `service ntp stop`, `ntpdate 10.0.0.1`, `service ntp start`. This should update the local time on the client/board. You can check that it is the case by running the command `date` on the client. If the board is restarted for any reason before deployment the `date` command likely will not return a properly synchronised time. To ensure the clocks are synchronised to the host field-laptop, set the current system time to the hardware clock. In order for the time to be recoverable after reboots, run `hwclock --systohc` command on the board. 
