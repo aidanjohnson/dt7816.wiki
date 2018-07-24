@@ -89,7 +89,7 @@ The second and alternative method is to locally network the client and host. Thi
 
     auto eth0
     iface eth0 inet static
-    address aa.bb.cc.AA (up to ZZ)
+    address aa.bb.cc.2
     netmask 255.0.0.0
     network aa.bb.cc.0
     broadcast aa.bb.cc.255
