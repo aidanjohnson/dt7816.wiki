@@ -128,12 +128,12 @@ The second and alternative method is to locally network the client and host. Thi
 
 17. On the client PC, we need to create a directory for the NFS mount point. Create a folder called `dt7816-nfs` (`mkdir -p /usr/local/dt7816-nfs`). Now when we run `df -h` we should see the NFS directory listed. To check all the directories on the server are accessible by the client, run `ls -l /usr/local/dt7816-nfs`. 
 
-18. So the NFS is automatically mounted at boot up, edit the file `sudo nano /etc/fstab` on the client to have the line 
+18. So the NFS is automatically mounted at boot up, edit the file `sudo nano /etc/fstab` on the host to have the line 
     ```
     /opt/ti-sdk-am335x-evm-07.00.00.00/ /export/DT7816-NFS none bind 0 0
     ```
 
-19. Edit the file `/etc/fstab` on the host to have the lines
+19. Edit the file `/etc/fstab` on the clien to have the lines
     ```
     10.0.0.1:/export/DT7816-NFS /usr/local/dt7816-nfs nfs rw,hard,intr 0 0
     ```
