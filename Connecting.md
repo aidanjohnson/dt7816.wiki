@@ -22,7 +22,19 @@ The second and alternative method is to locally network the client and host. Thi
 
    The Ethernet interface will have 'ether' somewhere beneath it. Note the IP addresses (following 'inet') for the two interfaces. (Refer to [this tutorial](http://www.somewhereville.com/2010/08/29/internet-connection-sharing-ubuntu-10-04-nat-gateway-setup-abridged-version/comment-page-1/) and [this forum post](https://ubuntuforums.org/showthread.php?t=713874)) for help.)
 
-5. Now run the command `nano /etc/network/interfaces` to edit the configurations of the interfaces such that it looks like:
+5. Before we can proceed to the command line, we must create a new wired connection for the host using a built-in GUI. 
+
+After running `nano /etc/resolv.conf` make note of the lines in the file. That is,
+   ```
+   nameserver ee.ff.gg.hh
+   ...
+   ```
+   We will be reusing these later in the next steps and toward the end of this step. Exit.
+ 
+
+Under 'Settings' go to the 'Network' menu. Under the 'Wired' sub-menu, click on the gear icon. Go to the 'IPv4' tab. Set the 'IPv4 Method' to 'Manual', and add  the address `10.0.0.1` and netmask `255.0.0.0` under the 'Addresses' heading. Leave the 'Gateway' blank. Under the 'DNS' heading insert the `nameserver`.
+
+6. Now run the command `nano /etc/network/interfaces` to edit the configurations of the interfaces such that it looks like:
    ```
    auto lo
    iface lo inet loopback
@@ -38,13 +50,6 @@ The second and alternative method is to locally network the client and host. Thi
    broadcast aa.bb.cc.255
    ```
    where `aa.bb.cc.dd` := 10.0.0.1. We assume that the WiFi connection is assigned an IP by DHCP.
-
-6. After running `nano /etc/resolv.conf` make note of the lines in the file. That is,
-   ```
-   nameserver ee.ff.gg.hh
-   ...
-   ```
-   We will be reusing these later. Exit.
 
 7. Next, edit `/etc/sysctl.conf` such that `# net.ipv4.ip_forward=1` is uncommented as `net.ipv4.ip_forward=1`. Write out and exit. Then run `sudo sysctl -w net.ipv4.ip_forward=1`.
 
