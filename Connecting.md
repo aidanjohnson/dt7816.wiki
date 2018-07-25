@@ -73,13 +73,24 @@ The second and alternative method is to locally network the client and host. Thi
    iptables -P FORWARD ACCEPT
    iptables -t nat -A POSTROUTING -o wlp3s0 -j MASQUERADE
    ```
-9. Install this package with `sudo apt-get install isc-dhcp-server` and then `nano /etc/dhcp/dhcpd6.conf` in order to edit it so:
+9. Install this package with `sudo apt-get install isc-dhcp-server` and then `nano /etc/dhcp/dhcpd6.conf` in order to edit it to be:
    ```
-   subnet aa.bb.cc.0 netmask 255.0.0.0 {
-     range aa.bb.cc.AA aa.bb.cc.ZZ;
+   ddns-update-style none;
+   option domain-name "mynetwork";
+   option domain-name-servers ee.ff.gg.hh
+   option routers 10.0.0.1;
+
+   default-lease-time 42300;
+   max-lease-time 84600;
+   authoritative;
+
+   log-facility local7;
+
+   subnet 10.0.0.0 netmask 255.0.0.0 {
+     range 10.0.0.AA to 10.0.0.ZZ;
    }
    ```
-   is added, where `AA` := 2 and `ZZ` := 255.
+   where `AA` := 2 and `ZZ` := 255.
 10. Run `nano /etc/default/isc-dhcp-server` and add `INTERFACESv4="enp4s0f1"` and, then run `/etc/init.d/isc-dhcp-server start`.
 
 11. We now move on to the client PC. Run `nano /etc/network/interfaces` to edit it to look like:
