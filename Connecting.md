@@ -20,7 +20,7 @@ The second and alternative method is to locally network the client and host. Thi
 
    > Internet <<==`wlp3s0`==>>|-- Host PC --|<<==`enp4s0f1`==>>----Ethernet----<<==`eth0`==>>|-- Client PC --|
 
-   The Ethernet interface will have 'ether' somewhere beneath it. Note the IP addresses (following 'inet') for the two interfaces. (Refer to [this tutorial](http://www.somewhereville.com/2010/08/29/internet-connection-sharing-ubuntu-10-04-nat-gateway-setup-abridged-version/comment-page-1/ and [this forum post](https://ubuntuforums.org/showthread.php?t=713874)) for help.)
+   The Ethernet interface will have 'ether' somewhere beneath it. Note the IP addresses (following 'inet') for the two interfaces. (Refer to [this tutorial](http://www.somewhereville.com/2010/08/29/internet-connection-sharing-ubuntu-10-04-nat-gateway-setup-abridged-version/comment-page-1/) and [this forum post](https://ubuntuforums.org/showthread.php?t=713874)) for help.)
 
 5. Now run the command `nano /etc/network/interfaces` to edit the configurations of the interfaces such that it looks like:
    ```
