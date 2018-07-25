@@ -24,7 +24,7 @@ The second and alternative method is to locally network the client and host. Thi
 
 5. Before we can proceed to the command line, we must create a new wired connection for the host using a built-in GUI. 
 
-After running `nano /etc/resolv.conf` make note of the lines in the file. That is,
+   After running `nano /etc/resolv.conf` make note of the lines in the file. That is,
    ```
    nameserver ee.ff.gg.hh
    ...
@@ -32,7 +32,7 @@ After running `nano /etc/resolv.conf` make note of the lines in the file. That i
    We will be reusing these later in the next steps and toward the end of this step. Exit.
  
 
-Under 'Settings' go to the 'Network' menu. Under the 'Wired' sub-menu, click on the gear icon. Go to the 'IPv4' tab. Set the 'IPv4 Method' to 'Manual', and add  the address `10.0.0.1` and netmask `255.0.0.0` under the 'Addresses' heading. Leave the 'Gateway' blank. Under the 'DNS' heading insert the `nameserver`.
+   Under 'Settings' go to the 'Network' menu. Under the 'Wired' sub-menu, click on the gear icon. Go to the 'IPv4' tab. Set the 'IPv4 Method' to 'Manual', and add  the address `10.0.0.1` and netmask `255.0.0.0` under the 'Addresses' heading. Leave the 'Gateway' blank. Under the 'DNS' heading insert the `nameserver`.
 
 6. Now run the command `nano /etc/network/interfaces` to edit the configurations of the interfaces such that it looks like:
    ```
