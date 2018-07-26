@@ -152,7 +152,7 @@ The second and alternative method is to locally network the client and host. Thi
     ```
     10.0.0.1:/opt/ti-sdk-am335x-evm-07.00.00.00 /nfs/dt7816 nfs auto,nofail,noatime,nolock,intr,tcp,actimeo=1800 0 0
     ```
-    If you experience troubles consult [this tutorial](https://www.digitalocean.com/community/tutorials/how-to-set-up-an-nfs-mount-on-ubuntu-18-04).
+    If you experience troubles consult [this tutorial](https://www.digitalocean.com/community/tutorials/how-to-set-up-an-nfs-mount-on-ubuntu-18-04) or [this guide](https://help.ubuntu.com/community/SettingUpNFSHowTo#NFS_quick_start).
 
 ### Network Time Protocol (NTP)
 
