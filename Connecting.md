@@ -131,6 +131,7 @@ The second and alternative method is to locally network the client and host. Thi
    * Under `ip`:
      * `ip addr add 10.0.0.1/8 broadcast 10.0.0.255 dev eth0`
      * `ip route add 10.0.0.2/8 dev eth0`
+     * `ip route add default via 10.0.0.1 dev eth0`
 
    If these fail, try following this official Ubuntu [guide](https://help.ubuntu.com/community/Internet/ConnectionSharing#Ubuntu_Internet_Gateway_Method_.28iptables.29).
 
