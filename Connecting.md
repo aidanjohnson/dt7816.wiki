@@ -171,6 +171,10 @@ The second and alternative method is to locally network the client and host. Thi
    
     and then after saving run `/etc/init.d/ntp restart` on the client.
    
-    To update the client's time to the host's time run these commands in the following order on the client: `service ntp stop`, `ntpdate 10.0.0.1`, `service ntp start`. This should update the local time on the client/board. You can check that it is the case by running the command `date` on the client. Should that fail, try again but substitute `ntpdate time.nist.gov`.
+    To update the client's time to the host's time run these commands in the following order on the client: `service ntp stop`, `ntpdate 10.0.0.1`, `service ntp start`. This should update the local time on the client/board. You can check that it is the case by running the command `date` on the client. Should that fail, likely you'll need to add a firewall exception rule on the host. On the host run the commands:
+    * `ufw disable`
+    * `ufw allow from 10.0.0.2 to any port 123`
+    * `ufw enable`
+    * `ufw status`
 
-    If the board is restarted for any reason before deployment the `date` command likely will not return a properly synchronised time. To ensure the clocks are synchronised to the host field-laptop, set the current system time to the hardware clock. In order for the time to be recoverable after reboots, run `hwclock --systohc` command on the board. 
+    As a last resort, granted the board is connected to the internet, try again but substitute `ntpdate time.nist.gov`. If the board is restarted for any reason before deployment the `date` command likely will not return a properly synchronised time. ~To ensure the clocks are synchronised to the host field-laptop, set the current system time to the hardware clock. In order for the time to be recoverable after reboots, run `hwclock --systohc` command on the board.~ Setting the hardware clock to the current system time has thus far proved unsuccessful.
