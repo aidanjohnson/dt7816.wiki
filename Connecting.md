@@ -43,9 +43,9 @@ The second and alternative method is to locally network the client and host. Thi
    iface eth0 inet dhcp
 
    auto enp4s0f1
-   iface eth1 inet static
+   iface eth0 inet static
    address aa.bb.cc.dd
-   netmask 255.0.0.0
+   netmask 255.255.255.0
    network aa.bb.cc.0
    broadcast aa.bb.cc.255
    ```
@@ -106,16 +106,33 @@ The second and alternative method is to locally network the client and host. Thi
     auto eth0
     iface eth0 inet static
     address aa.bb.cc.AA
-    netmask 255.0.0.0
-    network aa.bb.cc.0
-    broadcast aa.bb.cc.255
-    gateway aa.bb.cc.dd
+    netmask 255.255.255.0
     ```
     We will also edit `/etc/resolv.conf` so it has the same lines we made note of in step 4.
 
 12. Lastly we run `/etc/init.d/networking restart` (`/etc/init.d/network-manager restart`) or and check that the board now has an internet connection by successfully running `sudo apt-get update`. 
 
-   Troubleshooting: restart the network interface with `/etc/init.d/networking restart` on both the host and client.
+   **Troubleshooting**
+
+   Restart the network interface with `/etc/init.d/networking restart` on both the host and client. These steps in should work in principle. If they do not, perform these steps and then restart (reboot) both the client and host.
+   For the host try running these commands:
+   * Under `ifconfig`:
+     * `ifconfig enp4s0f1 inet 10.0.0.1`
+     * `ifconfig enp4s0f1 broadcast 10.0.0.255`
+     * `ifconfig enp4s0f1 netmask 255.255.255.0`
+   * Under `ip`:
+     * `ip addr add 10.0.0.1/8 broadcast 10.0.0.255 dev enp4s0f1 `
+     * `ip route add 10.0.0.1/8 dev enp4s0f1`
+   * Run `nm-connection-editor`:
+     * Edit 'Wired connection 1' -> 'IPv4 Settings' -> Select 'Shared to other computers' under 'Method' and
+     * Add the address `10.0.0.1` and netmastk `8`; leave the gateway empty.
+
+   For the client try running these commands:
+   * Under `ip`:
+     * `ip addr add 10.0.0.1/8 broadcast 10.0.0.255 dev eth0`
+     * `ip route add 10.0.0.2/8 dev eth0`
+
+   If these fail, try following this official Ubuntu [guide](https://help.ubuntu.com/community/Internet/ConnectionSharing#Ubuntu_Internet_Gateway_Method_.28iptables.29).
 
 ### Network File System (NFS)
 
@@ -123,7 +140,7 @@ The second and alternative method is to locally network the client and host. Thi
 
 14. First, make sure NFS is installed on the Linux host computer by running `sudo apt-get install nfs-kernel-server`.  Second, we need to install the client server package on the client PC. Run `sudo apt-get install nfs-common` to do so.
 
-15.  Add the line `/opt/ti-sdk-am335x-evm-07.00.00.00 (rw,sync,no_root_squash,no_subtree_check)` to `/etc/exports`. Restart the NFS server with `systemctl restart nfs-kernel-server`. 
+15.  Add the line `/opt/ti-sdk-am335x-evm-07.00.00.00 10.0.0.2/8(rw,sync,no_root_squash,no_subtree_check)` to `/etc/exports`. Restart the NFS server with `systemctl restart nfs-kernel-server`. 
 
 16. Due to the preexisting firewall rules on the host, we need to permit port access for the client. The command `sudo ufw allow from 10.0.0.2 to any port nfs` gives permission. Check that this was successful with `sudo ufw status`. The client can now traffic through the host port `2049`. 
 
@@ -133,7 +150,7 @@ The second and alternative method is to locally network the client and host. Thi
 
 19. So the NFS is automatically mounted at boot up, edit the file `/etc/fstab` on the client to have the lines
     ```
-    10.0.0.1:/opt/ti-sdk-am335x-evm-07.00.00.0 /nfs/dt7816 nfs auto,nofail,noatime,nolock,intr,tcp,actimeo=1800 0 0
+    10.0.0.1:/opt/ti-sdk-am335x-evm-07.00.00.00 /nfs/dt7816 nfs auto,nofail,noatime,nolock,intr,tcp,actimeo=1800 0 0
     ```
     If you experience troubles consult [this tutorial](https://www.digitalocean.com/community/tutorials/how-to-set-up-an-nfs-mount-on-ubuntu-18-04).
 
@@ -142,7 +159,7 @@ The second and alternative method is to locally network the client and host. Thi
 20. To synchronise the board's clock to official US Government ([NIST](https://tf.nist.gov/tf-cgi/servers.cgi)) time, set up the NTP server and client by refering the instructions on [this page](http://www.ubuntugeek.com/network-time-protocol-ntp-server-and-clients-setup-in-ubuntu.html). When editing `/etc/ntp.conf` add the following lines for the host:
     * `server time.nist.gov`
     * `restrict time.nist.gov mask 255.255.255.255 nomodify notrap noquery`
-    * `restrict 10.0.0.0 mask 255.0.0.0 nomodify notrap`
+    * `restrict 10.0.0.0 mask 255.255.255.0 nomodify notrap`
     * `restrict 127.0.0.1`
 
     and then after saving run `/etc/init.d/ntp restart`. And for the client's `/etc/ntp.conf`, after installing `ntpdate`, add the lines:
