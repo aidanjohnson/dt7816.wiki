@@ -8,7 +8,7 @@
 
    3.1. [Setup](https://github.com/aidanjohnson/dt7816/wiki/Connecting:-Setup)
 
-   3.2. [Pre-Operation](https://github.com/aidanjohnson/dt7816/wiki/Connecting:-Pre-Operation)
+   3.2. [Operation](https://github.com/aidanjohnson/dt7816/wiki/Connecting:-Operation)
 
 4. [Operating](https://github.com/aidanjohnson/dt7816/wiki/Operating)
 
