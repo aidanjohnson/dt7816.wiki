@@ -1,1 +1,1 @@
-> Found an error or area for improvement in the project? Let us know; [contributing](https://github.com/aidanjohnson/dt7816/wiki/Contribution-Workflow) is welcome and always appreciated 😃! 
+> Found an error or area for improvement? Let us know; [help](https://github.com/aidanjohnson/dt7816/wiki/Contribution-Workflow) is welcome & always appreciated! 
