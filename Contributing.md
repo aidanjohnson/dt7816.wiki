@@ -22,4 +22,8 @@ The basic workflow are be defined as the following steps:
 
 3. Test the feature until all cases covered and can confirm that it does not adversely affect any other project featured.
 
-4. Submit issue stating change. Then submit pull request with that feature. (If any changes need to be made according to the verifier, make them and resubmit). Be sure to fill out the issue and pull request templates when doing so.
+4. Submit an issue stating the proposed change. Then submit pull request with that feature. (If any changes need to be made according to the verifier, make them and resubmit). Be sure to fill out the [pull request](https://github.com/aidanjohnson/dt7816/blob/master/.github/pull_request_template.md) and [issue](https://github.com/aidanjohnson/dt7816/blob/master/.github/issue_template.md) templates when doing so.
+
+### Style
+
+Refer to this [guide](http://www.montefiore.ulg.ac.be/~piater/Cours/Coding-Style/index.html) for recommended style. The general principle is to remember other people will be reading your code so keep it readable. In other words, try to follow the [KISS principle](https://en.wikipedia.org/wiki/KISS_principle).
