@@ -17,5 +17,3 @@
 ## Miscellanea 
 
 * [Circular Buffer](https://github.com/aidanjohnson/dt7816/wiki/Circular-Buffer)
-
-* [Contributing](https://github.com/aidanjohnson/dt7816/wiki/Contributing)
