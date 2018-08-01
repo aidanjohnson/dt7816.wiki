@@ -10,7 +10,7 @@ The workflow are the written procedures for issues, and pull requests and mergin
 
 * Each branch must be synched up with the master repository, so as to not cause many conflicts when developing and submitting pull requests. When a feature is ready to be added, the user must submit a pull request (using the template) with the master branch and [@aidanjohnson](https://github.com/aidanjohnson) needs to verify the feature will be compatible.
 
-* Only one person, the verifier [@aidanjohnson](https://github.com/aidanjohnson), reviews pull requests and issues reports for features, bug fixes, and improvements, and only merges them to the master branch when the changes are confirmed as functional and compatible.
+* Only one person, the verifier [@aidanjohnson](https://github.com/aidanjohnson), reviews pull requests and issues reports for features, bug fixes, and improvements, and only merges them to the master branch when the changes are confirmed as functional and compatible. Only after testing, the changes are integrated.
 
 ### Workflow Steps
 
