@@ -38,7 +38,7 @@ Additionally, these are not meant to be thorough and rigorous. Rather they are m
 
    You may have to run `ntpdate time.nist.gov` in lieu off `ntpdate 10.0.0.1` if the host is not properly configured as an NTP server. This alternative will only work if the host Internet connection is shared (you can check this with ping).
 
-8. If a failure message is returned then likely the NTP server on the client is not running. Start it with `/etc/init.d/ntp start`. Confirm that the time has been updated and synchronised by running the command date. The current date and time will be returned.
+8. If a failure message is returned then likely the NTP server on the client is not running. Start it with `/etc/init.d/ntp start`. Confirm that the time has been updated and synchronised by running the command `date`. The current date and time will be returned.
 
 9. Now that all the configuration steps have been completed, the next steps will outline how to copy and run a desired program. Do this by:
 
