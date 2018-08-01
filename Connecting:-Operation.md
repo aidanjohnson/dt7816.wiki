@@ -1,8 +1,8 @@
-## Running C-Programs on the DT7816
+## Running C Programs on the DT7816
 
 This document intends to simplify the connecting and operating instructions for the DT7816. These instructions are fairly complicated and tedious. With this in consideration, the following simplified steps should _assist_ a non-expert user with connecting to the DT7816 client to a Linux host computer via Serial-to-USB and Ethernet—a novice user should refer to this wiki page. For the developer, these instructions will also serve as the framework for writing a script to automate the process in the command-line user interface (to be constructed). 
 
-Additionally, these are not meant to be thorough and rigorous. Rather they are meant to be concise and most importantly assume that the setup process described in depth on the wiki page has been successful. Lastly, these instructions will briefly explain how to run C programs and applications compiled and built on a host computer in the NetBeans IDE. 
+Additionally, these are not meant to be thorough and rigorous. Rather they are meant to be concise and most importantly assume that the setup process described in depth on the [wiki page](https://github.com/aidanjohnson/dt7816/wiki/Connecting:-Setup) has been successful. Lastly, these instructions will briefly explain how to run C programs and applications compiled and built on a host computer in the NetBeans IDE. 
 
 ### Pre-Operation Instructions
 
