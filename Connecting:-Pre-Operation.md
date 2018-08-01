@@ -44,14 +44,14 @@ Additionally, these are not meant to be thorough and rigorous. Rather they are m
 
    9.1. Moving to the NFS server directory with the development files with `cd /nfs/dt7816`.
 
-   9.2. To copy: Change to the directory with the developed programs with `cd /example-applications/dt78xx-examples` and copy the entire desired program directory to a desired location on the client (e.g., recorder with `cp recorder /`).
+   9.2. To copy: Change to the directory with the developed programs with `cd /example-applications/dt78xx-examples` and copy the entire desired program directory to a desired location on the client (e.g., `recorder` with `cp recorder /`).
 
 10. To run: Change to the desired directory of the program (e.g., `/example-applications/dt78xx-examples/recorder` with `cd /example-applications/dt78xx-examples/recorder`).
 
-    10.1. On the host computer make any last changes to the Macros of your C-program and then build and compile, as usual (e.g., for recorder you should change the file path for writing the AIFF files to a desired and existing directory on the client).
+    10.1. On the host computer make any last changes to the Macros of your C-program and then build and compile, as usual (e.g., for `recorder` you should change the file path for writing the AIFF files to a desired and existing directory on the client).
 
-    10.2. Run the desired program by executing the C-object file (e.g., recorder with `./release/recorder`).
+    10.2. Run the desired program by executing the C-object file (e.g., `recorder` with `./release/recorder`).
 
-    10.3. Include all the required parameters listed by the `--help` flag. For example, with recorder you at least must run the command `./release/recorder <ID>`, where `<ID>` is some identifier.
+    10.3. Include all the required parameters listed by the `--help` flag. For example, with `recorder` you at least must run the command `./release/recorder <ID>`, where `<ID>` is some identifier.
 
     10.4. The program should then run as programmed.
