@@ -1,1 +1,1 @@
-> If you find an error, users are welcome to [contribute](https://github.com/aidanjohnson/dt7816/wiki/Contribution-Workflow) this project. Help is always appreciated 😃! 
+> If you find an error or would like to improve the project, users are welcome to [contribute](https://github.com/aidanjohnson/dt7816/wiki/Contribution-Workflow) this project. Let us know; help is always appreciated 😃! 
