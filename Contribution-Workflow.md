@@ -2,7 +2,7 @@
 ### Purpose
 
 The workflow are the written procedures for issues, and pull requests and merging related to this project. Putting it all in writing limits conflict. If you are a contributor to this project, you are required to follow these guidelines and procedure. Please refer to the 
-[Code of Conduct](https://github.com/aidanjohnson/dt7816/blob/master/.github/CODE_OF_CONDUCT.md), as well as the [Pull Request](https://github.com/aidanjohnson/dt7816/blob/master/.github/pull_request_template.md) and [Issue](https://github.com/aidanjohnson/dt7816/blob/master/.github/issue_template.md) templates. 
+[Code of Conduct](https://github.com/aidanjohnson/dt7816/blob/master/.github/CODE_OF_CONDUCT.md), as well as the [Pull Request](https://github.com/aidanjohnson/dt7816/blob/master/.github/pull_request_template.md) and [Issue](https://github.com/aidanjohnson/dt7816/blob/master/.github/issue_template.md) templates. Many thanks to [@funnyabc](https://github.com/funnyabc) for drafting this workflow.
 
 ### Summary
 
