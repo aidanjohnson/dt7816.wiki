@@ -2,4 +2,4 @@
 
 ![Circular Buffer](https://github.com/aidanjohnson/dt7816/blob/master/circular_buffer.png)
 
-The circular (ring) buffer (queue) implemented in `recorder` serves to decouple the analog input stream (reading) from the digital output file stream (writing). This design choice was inspired by [this](http://www.luaforlabview.com/datalog_manual.htm#Reading%20from%20tags) documentation.
+The circular ([ring](https://github.com/wizard97/ArduinoRingBuffer)) buffer (queue) implemented in `recorder` serves to decouple the analog input stream (reading) from the digital output file stream (writing). This design choice was inspired by [this](http://www.luaforlabview.com/datalog_manual.htm#Reading%20from%20tags) documentation.
