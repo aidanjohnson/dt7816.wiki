@@ -18,4 +18,4 @@
 
 * [Circular Buffer](https://github.com/aidanjohnson/dt7816/wiki/Circular-Buffer)
 
-* [Contribution Workflow](https://github.com/aidanjohnson/dt7816/wiki/Contribution-Workflow)
+* [Contributing](https://github.com/aidanjohnson/dt7816/wiki/Contributing)
