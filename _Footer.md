@@ -1,0 +1,1 @@
+> If you find an error, users are welcome to [contribute](https://github.com/aidanjohnson/dt7816/wiki/Contribution-Workflow) this project. Help is always appreciated 😃! 
