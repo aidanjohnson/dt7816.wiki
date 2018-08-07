@@ -1,0 +1,3 @@
+Given the margin of safety `MoS`, the board will follow this finite state machine, where `Day` is the total number of elapsed days of recording as defined by each sunrise. The `Idle` state corresponds to the board not recording (the off cycle) and the `Record` state corresponds to the board recording each of the selected analog input channels (the on cycle). The [daily duty cycle](https://en.wikipedia.org/wiki/Duty_cycle) is defined by the current day's calculate sunrise and sunset times given latitude and longitude coordinates of the recording site. 
+
+![regime](https://github.com/aidanjohnson/dt7816/blob/master/regime_recorder.png)
