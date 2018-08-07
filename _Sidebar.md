@@ -17,3 +17,5 @@
 ## Miscellanea 
 
 * [Circular Buffer](https://github.com/aidanjohnson/dt7816/wiki/Circular-Buffer)
+
+* [Recording Regime](https://github.com/aidanjohnson/dt7816/wiki/Recording-Regime)
