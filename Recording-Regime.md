@@ -1,6 +1,6 @@
 Given the margin of safety `MoS`, the board will follow this [finite-state machine](https://en.wikipedia.org/wiki/Finite-state_machine), where `Day` is the total number of elapsed days of recording as defined by each sunrise. The `Idle` state corresponds to the board not recording (the off cycle) and the `Record` state corresponds to the board recording each of the selected analog input channels (the on cycle). The [daily duty cycle](https://en.wikipedia.org/wiki/Duty_cycle) (the states) is defined by the current day's calculate sunrise (`Up`) and sunset (`Down`) times, given latitude and longitude coordinates of the recording site, in relation to current time `Time`.
 
-![regime](https://github.com/aidanjohnson/dt7816/blob/master/regime_recorder.png)
+![regime](https://github.com/aidanjohnson/dt7816/blob/master/misc/regime_recorder.png)
 
 ### Regime
 1. [Connect](https://github.com/aidanjohnson/dt7816/wiki/Connecting:-Operation) the board to the field laptop via USB-Serial and Ethernet once the board has been supplied power, connected to external storage, and positioned (with microphones) where desired. This will be the field user's opportunity to synchronise the local time clock and run the software [`recorder`](https://github.com/aidanjohnson/dt7816/tree/master/example-applications/dt78xx-examples/recorder). The write path to the external storage will need to be entered into the C source code and compiled beforehand. The external drive should have the path `/media/...`.
