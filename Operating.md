@@ -6,7 +6,7 @@
 
 3. To check that the NFS server is functioning, type the command `ls -l /usr/local/dt7816-nfs`. You should then see a list of all the files in the `/opt/ti-sdk-am335x-evm-07.00.00.00/` directory on the PC. 
 
-4. Now that we are confident that the preliminary steps are functioning correctly, we can then access the programs or applications that we've written in C. For our purposes we will be running the `recorder` program such that the board will autonomously sample and record the soundscape. ***—more to be added later on mounting a local storage device (e.g., HDD for lower cost per GB or SSD for lower Watt consumption) at a predefined file structure location—***
+4. Now that we are confident that the preliminary steps are functioning correctly, we can then access the programs or applications that we've written in C. For our purposes we will be running the `recorder` program such that the board will autonomously sample and record the soundscape. ***—more to be added later on mounting a local storage device (i.e., the [SSD](https://github.com/aidanjohnson/dt7816/issues/10)) at a predefined file structure location—***
 
 5. Inconveniently, the board's local time clock needs to be set and synchronised to a common time so the [`AIFF`](https://en.wikipedia.org/wiki/Audio_Interchange_File_Format) files can be properly time-stamped in their file name. The naming convention follows the [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) standard so time is in UTC (Coordinated Universal Time), also known as GMT (Greenwich Mean Time).  ***—more on a common external clock that is described in the [User Manual](https://github.com/aidanjohnson/dt7816/tree/master/UM7816.pdf) on pp. 35-39 and p. 48 as it is implemented—***
 
